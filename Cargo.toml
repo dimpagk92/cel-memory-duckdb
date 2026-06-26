@@ -1,0 +1,29 @@
+[package]
+name = "cel-memory-duckdb"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76"
+license = "Apache-2.0"
+authors = ["Dimitrios Pagkratis <dimitris@timberhub.com>"]
+homepage = "https://github.com/dimpagk92/cel-memory-duckdb"
+documentation = "https://docs.rs/cel-memory-duckdb"
+repository = "https://github.com/dimpagk92/cel-memory-duckdb"
+description = "DuckDB embedded memory backend for AI agents, implementing cel-memory."
+keywords = ["ai", "memory", "duckdb", "vector-search", "agent"]
+categories = ["asynchronous", "database"]
+readme = "README.md"
+
+[dependencies]
+async-trait = "0.1"
+cel-memory = "0.2.1"
+chrono = { version = "0.4", features = ["serde"] }
+duckdb = { version = "1", features = ["bundled", "chrono"] }
+serde_json = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v7", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
